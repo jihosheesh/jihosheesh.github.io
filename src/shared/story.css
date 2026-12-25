@@ -1,0 +1,99 @@
+/* 요약을 먼저 보여주는 상세 화면 (Project.jsx)
+   본문은 옅은 색, 핵심 문구만 진한 색으로 두어 훑어볼 때 굵은 글자만 읽어도 뜻이 통하게 합니다.
+   --pad는 디자인마다 다른 상세 화면의 좌우 여백, --shut은 닫기 버튼 자리,
+   --stick은 메뉴가 붙는 위치입니다. */
+.story { --pad: 0px; --shut: 0px; }
+.story strong { color: var(--ink); font-weight: 700; }
+.story :is(p, dd, li > span) { max-width: none; }
+
+.story .top { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 32px; align-items: center; }
+.story .top .cover { order: -1; }
+/* 표지가 없으면 이름과 정보를 나란히 둡니다. */
+.story .top.flat { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); align-items: start; }
+.story .flat .meta { margin-top: 0; }
+.story > .note + .top { margin-top: 32px; }
+/* 표지로 쓰는 화면은 자르지 않습니다. */
+.story .top .cover:not(.big, .hero) { aspect-ratio: auto; border: 1px solid var(--line); }
+.story .top .cover:not(.big, .hero) > img { height: auto; }
+.story header :is(h1, h2) { font-size: var(--fs-xl); line-height: 1.3; }
+.story header p { color: var(--ink); font-size: var(--fs-s); }
+.story header .kind { margin: 0; padding-right: var(--shut); color: var(--hot); font-size: var(--fs-label); font-weight: 700; }
+.story .meta { gap: 4px; margin-top: 16px; font-size: var(--fs-label); }
+.story .meta div { grid-template-columns: 7.2rem minmax(0, 1fr); }
+.story .meta i { font-style: normal; white-space: nowrap; }
+.story .links { margin-top: 16px; }
+
+/* 문제와 해결은 가로로 나란히 두고, 이름 색으로 구분합니다. */
+.story .steps { grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 24px 32px; margin-top: 24px; }
+.story .steps:has(> :nth-child(4):last-child) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 32rem), 1fr)); }
+.story .steps div { display: block; padding-top: 16px; border-top: 1px solid var(--line); }
+.story .steps dd { margin-top: 4px; color: var(--mute); }
+.story :is([data-k="문제"] dt, em[data-k="문제"]) { color: var(--warn); }
+.story .brief { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); margin-top: 32px; }
+.story .brief div { border-top-width: 2px; border-color: currentColor; }
+
+.story .stats { margin-top: 32px; padding: 24px; background: var(--soft); border-radius: var(--r); }
+.story .stats li { padding: 0; background: none; }
+.story .stats b { font-size: var(--fs-l); line-height: 1.3; color: var(--hot); }
+.story .part .stats { margin-top: 24px; }
+
+.toc { position: sticky; top: var(--stick, 0px); z-index: 1; display: flex; align-items: center; gap: 16px; margin: 40px calc(var(--pad) * -1) 0; padding: 0 calc(var(--pad) + var(--shut)) 0 var(--pad); background: var(--paper); border-block: 1px solid var(--line); }
+.toc ol { flex: 1; min-width: 0; display: flex; gap: 24px; overflow-x: auto; scrollbar-width: none; }
+.toc button { min-height: 56px; white-space: nowrap; color: var(--mute); font-size: var(--fs-label); }
+.toc li button { border-block: 3px solid transparent; }
+.toc button:hover { color: var(--ink); }
+.toc [aria-current] { color: var(--ink); font-weight: 700; border-bottom-color: var(--hot); }
+.toc :focus-visible { outline-offset: -2px; }
+.toc .all { flex: none; min-height: max(36px, var(--hit)); padding: 0 12px; border: 1px solid var(--mute); border-radius: var(--r); color: var(--ink); }
+.toc .all:hover { background: var(--soft); }
+
+.story .phase { margin-top: 64px; scroll-margin-top: 80px; }
+.story .phase > :is(h2, h3) { font-size: var(--fs-l); letter-spacing: var(--track); }
+.story .about { color: var(--mute); }
+
+.story .phase .part.key { margin-top: 32px; padding: 0; border: 0; }
+.story .phase .part.key + .key { margin-top: 64px; }
+.story .key :is(h2, h3, h4) { font-size: var(--fs-m); line-height: 1.5; font-weight: 700; }
+.story .key .compare > :is(h3, h4, h5) { font-size: var(--fs-body); }
+.story .point { margin-top: 8px; max-width: 46em; font-size: var(--fs-s); color: var(--mute); }
+.story .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); gap: 32px; align-items: start; }
+.story .split .duo { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 0; }
+.story .split .steps { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.story .flow span { color: var(--mute); }
+.pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 40rem), 1fr)); column-gap: 32px; margin-top: 24px; border-top: 1px solid var(--line); }
+.pairs div { display: grid; grid-template-columns: 8.8rem minmax(0, 1fr); padding: 12px 0; border-bottom: 1px solid var(--line); }
+.pairs dt { font-weight: 700; }
+.pairs dd { color: var(--mute); }
+
+/* 나머지 항목: 제목과 한 줄 요약만 표처럼 늘어놓고, 누르면 펼칩니다. */
+.folds { margin-top: 40px; border-top: 1px solid var(--line); }
+.story .phase .part.fold { margin: 0; padding: 0; border-top: 0; border-bottom: 1px solid var(--line); }
+.fold summary { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) 20px; gap: 4px 32px; align-items: center; min-height: 64px; padding: 12px 0; cursor: pointer; list-style: none; }
+.fold summary::-webkit-details-marker { display: none; }
+.fold summary :is(h2, h3, h4) { font-size: var(--fs-body); line-height: 1.5; font-weight: 700; }
+.fold summary p { color: var(--mute); }
+.fold summary svg { color: var(--mute); transition: rotate .2s; }
+.fold[open] summary svg { rotate: 180deg; }
+.fold summary:hover :is(h2, h3, h4) { color: var(--hot); }
+.fold-in { padding: 0 0 40px; }
+.fold-in > :first-child { margin-top: 8px; }
+
+@media (max-width: 1023px) {
+  .story :is(.top, .top.flat), .story .split { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .story .top .cover { order: 0; }
+  .story header :is(h1, h2) { padding-right: var(--shut); }
+  .story .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .story .stats:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 767px) {
+  .fold summary { grid-template-columns: minmax(0, 1fr) 20px; }
+  .fold summary p { grid-column: 1; }
+  .fold summary svg { grid-area: 1 / 2 / 3; }
+  .story .stats { padding: 16px; gap: 16px 8px; }
+  .story .stats b { font-size: var(--fs-s); line-height: 1.5; }
+  .toc .all span { display: none; }
+  .toc { gap: 8px; }
+  .toc ol { gap: 16px; }
+}
