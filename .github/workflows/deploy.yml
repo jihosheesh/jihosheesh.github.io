@@ -5,12 +5,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # 저장소 파일이 그대로 배포된 뒤에는 빌드한 사이트로 다시 배포합니다.
-  workflow_run:
-    workflows: ["pages build and deployment"]
-    types: [completed]
 
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -41,5 +38,18 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # Pages 설정이 브랜치 배포로 되어 있으면 저장소 파일이 그대로 올라가므로, 그 배포가 끝난 뒤에 빌드한 사이트를 올립니다.
+      - name: 브랜치 배포가 끝날 때까지 대기
+        if: github.event_name == 'push'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 30); do
+            state=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA&event=dynamic" --jq '.workflow_runs[0].status // "none"')
+            echo "$state"
+            if [ "$state" = completed ]; then break; fi
+            if [ "$state" = none ] && [ "$i" -ge 6 ]; then break; fi
+            sleep 5
+          done
       - id: deployment
         uses: actions/deploy-pages@v5
