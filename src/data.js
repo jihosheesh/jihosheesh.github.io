@@ -32,7 +32,7 @@ import pierceLogo from "./assets/logos/pierce.webp";
 
 export const me = {
   name: "신지호",
-  role: "백엔드 개발자",
+  role: "AX 엔지니어",
   email: "jiho.shin99@gmail.com",
   github: "https://github.com/jihosheesh",
   service: "https://briefpick.app",
@@ -40,14 +40,16 @@ export const me = {
 
 // 문제 해결 카드: project와 part는 아래 projects 안의 항목을 가리킵니다. 첫 항목이 크게 보입니다.
 export const cases = [
+  { project: "skope", part: "pairs" },
+  { project: "skope", part: "judge" },
+  { project: "finad", part: "speed" },
+  { project: "skope", part: "zero" },
+  { project: "finad", part: "reason" },
+  { project: "shortcut", part: "loop" },
   { project: "skope", part: "outbox" },
   { project: "skope", part: "batch" },
-  { project: "skope", part: "pairs" },
-  { project: "finad", part: "speed" },
   { project: "database", part: "tuning" },
-  { project: "shortcut", part: "loop" },
   { project: "briefpick", part: "errors" },
-  { project: "skope", part: "graph" },
   { project: "stayormove", part: "tabs" },
   { project: "golaba", part: "status" },
   { project: "kospi", part: "calendar" },
@@ -55,6 +57,7 @@ export const cases = [
 
 export const projects = [
   skope,
+  finad,
   {
     id: "briefpick",
     main: true,
@@ -173,10 +176,23 @@ export const projects = [
         point: "공모전 출품작을 **누구나 접속할 수 있는 웹 서비스**로 바꿔 배포했습니다.",
         rows: [
           ["전환", "**로그인 없이** 피드와 기사를 볼 수 있고, 저장과 알림처럼 개인 기록을 남길 때만 계정을 확인합니다."],
-          ["정책", "뉴스는 **제목, 발췌문, 원문 링크만** 제공하고 공시는 원문 수치를 기준으로 표시합니다. 종목 추천과 청약 바로가기는 제공하지 않습니다."],
+          ["정책", "뉴스는 **제목, 발췌문, 원문 링크만** 제공하고 공시는 원문 수치를 기준으로 표시합니다."],
           ["구현", "시스템 구성과 기술 스택을 정하고, **화면 흐름과 API 명세를 먼저 정리한 뒤** 구현했습니다."],
           ["배포", "웹과 API를 **Docker 이미지 하나**로 빌드하고, Caddy로 HTTPS를 적용했습니다. **지인 5명과 베타 테스트**를 진행했습니다."],
         ],
+      },
+      {
+        id: "leaveout", phase: "배포", key: true, title: "공모주 화면에 넣지 않은 기능과 이유",
+        point: "투자 권유로 보일 수 있는 기능은 **빼고**, 신고서에 없는 값은 **만들어 채우지 않았습니다**.",
+        table: {
+          head: ["항목", "결정", "이유"],
+          rows: [
+            ["종목 추천, 경쟁률, '따상'", "넣지 않음", "유사투자자문으로 볼 소지가 있음"],
+            ["증권사 청약 바로가기", "넣지 않음", "투자 권유나 앱 설치 유도로 보일 수 있음"],
+            ["상장일", "'거래소 공시로 확정'으로 표시", "증권신고서에 없는 정보라 추정해서 넣지 않음"],
+            ["공모가와 일정", "기준 공시와 원문 링크를 함께 표시", "사용자가 원문에서 수치를 직접 확인할 수 있도록 함"],
+          ],
+        },
       },
       {
         id: "errors", phase: "운영", key: true, title: "API 요청 실패 및 렌더링 에러 처리",
@@ -209,7 +225,6 @@ export const projects = [
     ],
   },
   shortcut,
-  finad,
   stayormove,
   golaba,
   cnn,
@@ -218,16 +233,16 @@ export const projects = [
 
 // 기술 스택은 SKope에서 쓴 기술을 기준으로 적습니다. 두 번째 값은 src/assets/tech/의 로고 파일 이름입니다.
 export const skills = [
+  ["AI", [["Python", "python"], ["FastAPI", "fastapi"], ["LangGraph", "langgraph"], ["LangChain", "langchain"]]],
   ["Backend", [["Java 21", "java"], ["Spring Boot", "springboot"], ["Spring Security", "springsecurity"], ["Spring Data JPA", "spring"], ["RabbitMQ", "rabbitmq"]]],
   ["Database", [["PostgreSQL", "postgresql"], ["Neo4j", "neo4j"], ["Flyway", "flyway"]]],
   ["Test", [["JUnit 5", "junit"], ["Testcontainers", "testcontainers"]]],
   ["DevOps · Tools", [["Docker", "docker"], ["Kubernetes", "kubernetes"], ["AWS", "aws"], ["GitHub Actions", "githubactions"], ["Prometheus", "prometheus"], ["Grafana", "grafana"], ["Git", "git"], ["Figma", "figma"]]],
-  ["AI", [["Python", "python"], ["FastAPI", "fastapi"], ["LangGraph", "langgraph"], ["LangChain", "langchain"]]],
   ["Frontend", [["React", "react"], ["TypeScript", "typescript"], ["Vite", "vite"]]],
 ];
 
 // 코드 에디터 첫 화면의 TECH STACK에 보여줄 기술
-const top = ["Java 21", "Spring Boot", "Spring Security", "Spring Data JPA", "PostgreSQL", "RabbitMQ", "Neo4j", "Docker", "Kubernetes", "AWS", "FastAPI", "React", "TypeScript"];
+const top = ["Python", "FastAPI", "LangGraph", "LangChain", "Java 21", "Spring Boot", "Spring Data JPA", "PostgreSQL", "Neo4j", "RabbitMQ", "Docker", "AWS", "React"];
 export const mainSkills = top.map((name) => skills.flatMap(([, v]) => v).find(([s]) => s === name));
 
 // 기간, 이름, 설명, 표시. 표시는 [이미지, 대체 글]이고, 사진이면 세 번째에 true, 이미지가 없으면 아이콘 이름을 적습니다.
@@ -243,6 +258,6 @@ export const history = [
 export const certs = ["데이터분석 준전문가 (ADsP), 2026.03", "ERP정보관리사 2급 인사, 2026.02"];
 
 export const about = [
-  "사용자의 불편을 찾아 개선하는 백엔드 개발자 신지호입니다.",
-  "SKope에서 Spring Boot로 이벤트 처리와 지식 그래프 API를 구현했고, 하나증권 공모전 출품작으로 기획한 브리픽을 배포해 운영하고 있습니다.",
+  "현업의 불편을 찾아, 믿고 쓸 수 있는 AI 서비스를 만드는 AX 엔지니어 신지호입니다.",
+  "SKT 현업 과제로 사내 AI Agent의 관계와 중복을 관리하는 SKope를 개발했고, 하나증권 공모전 출품작으로 기획한 브리픽을 배포해 운영하고 있습니다.",
 ];

@@ -8,7 +8,7 @@ export default function App() {
   const project = byId[id];
 
   useEffect(() => {
-    document.title = project ? `${project.title} | 신지호 포트폴리오` : "신지호 | 백엔드 개발자 포트폴리오";
+    document.title = project ? `${project.title} | 신지호 포트폴리오` : "신지호 | AX 엔지니어 포트폴리오";
   }, [project]);
 
   return (

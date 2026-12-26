@@ -2,7 +2,7 @@
 
 [![deploy](https://github.com/jihosheesh/jihosheesh.github.io/actions/workflows/deploy.yml/badge.svg)](https://github.com/jihosheesh/jihosheesh.github.io/actions/workflows/deploy.yml)
 
-> 백엔드 개발자 신지호의 프로젝트와 경력을 코드 에디터처럼 둘러보는 포트폴리오 사이트입니다.
+> AX 엔지니어 신지호의 프로젝트와 경력을 코드 에디터처럼 둘러보는 포트폴리오 사이트입니다.
 
 
 ## 🌟 Highlights

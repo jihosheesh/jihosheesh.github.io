@@ -32,7 +32,7 @@ td,th{text-align:left;padding:4.3pt 6pt;border-bottom:.6pt solid #dfe3ea;vertica
 b{font-weight:700}
 .br{break-before:page}
 </style></head><body>
-<div class="head"><h1>이력서</h1><p>백엔드 개발자</p></div>
+<div class="head"><h1>이력서</h1><p>AX 엔지니어</p></div>
 <section><h2>인적사항</h2><div class="me"><img src="photo.webp" alt="신지호 증명사진"><table>
 <tr><th>이름</th><td>신지호 (Jiho Shin)</td></tr>
 <tr><th>이메일</th><td><a href="mailto:jiho.shin99@gmail.com">jiho.shin99@gmail.com</a></td></tr>
@@ -55,16 +55,19 @@ b{font-weight:700}
 <tr><td>2025.03 – 2025.05</td><td>Researchers' Method<small>심리학 연구</small></td><td>스트레스와 문제해결능력의 상관관계 연구. 피험자 30명 모집과 실험, SPSS 분석</td></tr>
 <tr><td>2023.09 – 2023.12</td><td>Essential Drive<small>학용품 기부 캠페인 팀장</small></td><td>설문으로 참여하지 않는 이유를 확인해 참여 방식 변경, 목표 50명 대비 80명 참여</td></tr></table></section>
 <section class="br"><h2>보유 기술</h2><table class="t"><tr><th style="width:25%">구분</th><th>기술</th></tr>
+<tr><td>AI</td><td>Python, FastAPI, LangGraph, LangChain</td></tr>
 <tr><td>백엔드</td><td>Java 21, Spring Boot, Spring Security, Spring Data JPA, RabbitMQ</td></tr>
 <tr><td>데이터베이스, 테스트</td><td>PostgreSQL, Neo4j, Flyway, JUnit 5, Testcontainers</td></tr>
 <tr><td>배포, 도구</td><td>Docker, Kubernetes, AWS, GitHub Actions, Prometheus, Grafana, Git, Figma</td></tr>
-<tr><td>AI</td><td>Python, FastAPI, LangGraph, LangChain</td></tr>
 <tr><td>프론트엔드</td><td>React, TypeScript, Vite</td></tr></table></section>
 <section><h2>프로젝트</h2>
 <div class="pj"><h3>SKope <span>2026.10 – 2026.12, 팀 프로젝트 (6인)</span></h3><p>사내 AI Agent의 관계, 중복, 사용 현황을 관리하는 온톨로지 기반 Agent Map (SKALA 최종 프로젝트)</p><ul>
-<li>등록과 이벤트 저장을 한 트랜잭션으로 묶는 <b>Outbox 패턴</b>과 RabbitMQ로 지식 그래프(Neo4j) 동기화 누락 방지</li>
-<li>지식 그래프 API를 확장해 노드를 <b>4종에서 9종으로</b> 늘리고, 하위 조직까지 합산하는 대시보드 집계 구현</li>
-<li>데이터 종류가 맞는 조합만 SQL로 먼저 선별해 LLM 판정 대상을 <b>18,632쌍 → 1,616쌍</b>으로 축소</li></ul><p class="s">Java 21, Spring Boot, Spring Data JPA, RabbitMQ, PostgreSQL, Neo4j, FastAPI, React, TypeScript</p></div>
+<li>1차 선별 방법 네 가지를 비교해 LLM 판정 대상을 <b>18,632쌍 → 1,616쌍</b>으로 축소</li>
+<li>LLM은 판단과 근거만 답하고 <b>유형은 코드가 결정</b>하도록 분리. 대표 15쌍 반복 판정 75회 중 65회 일치</li>
+<li>등록과 이벤트 저장을 한 트랜잭션으로 묶는 <b>Outbox 패턴</b>과 RabbitMQ로 지식 그래프(Neo4j) 동기화 누락 방지</li></ul><p class="s">FastAPI, LangGraph, Neo4j, Java 21, Spring Boot, Spring Data JPA, RabbitMQ, PostgreSQL, React, TypeScript</p></div>
+<div class="pj"><h3>금융광고 사전검수 <span>2026.07 – 2026.12, 팀 프로젝트 (3인) 이후 개인 고도화</span></h3><p>금융광고 문구의 준법 여부를 사전 검수하는 AI Agent</p><ul>
+<li>중복 호출을 통합하고 검색을 병렬로 처리해 검수 시간 중앙값을 <b>23.5초 → 11.5초</b>로 단축</li>
+<li>검색 방식 세 가지를 비교해 선택하고, 조항 단위로 나눠 LLM 입력 문맥을 <b>3,077자 → 1,370자</b>로 축소</li></ul><p class="s">Python, LangGraph, LangChain, FAISS, FastAPI, Vue 3</p></div>
 <div class="pj"><h3>브리픽 <span>2026.09 – 운영 중, 개인 프로젝트 (1인)</span></h3><p>관심 종목의 뉴스와 공시, 청약 일정을 확인하는 모바일 웹 서비스 (하나증권 공모전 출품작)</p><ul>
 <li>증권 앱 리뷰 895건 중 1~2점 리뷰 121건을 분류해, 가장 많은 불만이 <b>화면과 조작(37.2%)</b>임을 확인하고 기획에 반영</li>
 <li>뉴스를 한 장씩 넘겨 보는 <b>숏폼 피드</b>와 공시 수치 중심의 브리핑, 청약 캘린더와 알림 설계</li>
@@ -72,9 +75,6 @@ b{font-weight:700}
 <div class="pj"><h3>ShortCut <span>2026.10, 팀 프로젝트 (6인)</span></h3><p>촬영 당일 변수에 대응하는 콜시트 재계획 AI Agent (SKALA AI Agent Capstone)</p><ul>
 <li>콜시트, 변경안 비교, 승인 현황 화면 개발. 촬영 순서 최적화 엔진과 실시간 날씨 연동</li>
 <li>자체 검토의 불필요한 반복을 <b>5회 → 3회</b>로 축소</li></ul><p class="s">Vue 3, Spring Boot, FastAPI, LangGraph, PostgreSQL</p></div>
-<div class="pj"><h3>금융광고 사전검수 <span>2026.07 – 2026.12, 팀 프로젝트 (3인) 이후 개인 고도화</span></h3><p>금융광고 문구의 준법 여부를 사전 검수하는 AI Agent</p><ul>
-<li>중복 호출을 통합하고 검색을 병렬로 처리해 검수 시간 중앙값을 <b>23.5초 → 11.5초</b>로 단축</li>
-<li>문서를 조항 단위로 나눠 LLM 입력 문맥을 <b>3,077자 → 1,370자</b>로 축소</li></ul><p class="s">Python, LangGraph, LangChain, FAISS, FastAPI, Vue 3</p></div>
 <div class="pj"><h3>StayOrMove <span>2026.08 – 2026.09, 팀 프로젝트 (3인), 팀장</span></h3><p>소상공인의 매장 이전 후보지를 비교하는 웹 서비스 (2026 금융 AI Challenge 출품작)</p><ul>
 <li>화면 정보량을 두고 의견이 갈리자 <b>정보를 탭으로 분리한 시안</b>을 제안하고 협의해 최종 UI에 반영</li></ul><p class="s">React, Vite, FastAPI</p></div>
 <div class="pj"><h3>GOLABA <span>2026.08 – 2026.09, 2026.12 화면 개선, 팀 프로젝트 (4인)</span></h3><p>국가 지원사업 신청 및 서류 검수 플랫폼</p><ul>

@@ -147,8 +147,8 @@ export const finad = {
       note: "고정 검색 질문 16개 기준. SKALA RAG 종합실습(09.30 – 10.02)에서 학습한 내용을 적용",
     },
     {
-      id: "hybrid", phase: "RAG 고도화", title: "Hybrid 검색과 Rerank를 적용하지 않은 이유",
-      point: "조항 단위로 나눈 뒤에는 의미 검색만으로 필요한 근거를 모두 찾아, 구조를 단순하게 유지했습니다.",
+      id: "hybrid", phase: "RAG 고도화", key: true, title: "Hybrid 검색과 Rerank를 적용하지 않은 이유",
+      point: "세 가지 검색 방식을 같은 질문으로 비교하고, **가장 단순한 의미 검색**을 선택했습니다.",
       rows: [
         ["검토", "키워드 검색을 섞는 Hybrid 검색과 LLM으로 순위를 다시 매기는 Rerank를 같은 질문으로 비교했습니다."],
         ["결과", "상위 3개만 남기면 두 방식 모두 필요한 근거를 놓치는 질문이 있었고, Rerank는 검색마다 약 1초가 더 걸렸습니다."],
