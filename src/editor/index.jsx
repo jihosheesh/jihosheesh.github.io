@@ -172,7 +172,7 @@ export default function Editor({ project, open, close }) {
                   <section className="profile">
                     <div className="cap"><b>PROFILE</b><b>▪ ▪ ▪</b></div>
                     <div className="in">
-                      <img className="face" src={photo} width="480" height="640" alt="신지호 증명사진" />
+                      <img className="face" src={photo} width="480" height="640" alt="신지호 프로필 사진" />
                       <p className="job">AX Engineer</p>
                       <h1>신지호<span>_</span></h1>
                       <p className="lead">{about[0]}</p>
