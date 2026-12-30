@@ -1,4 +1,4 @@
-// 금융광고 사전검수 상세 내용. 2026년 12월 최종 버전 기준이며, 숫자는 개발 기록과 평가 결과에서 가져왔습니다.
+// 금융광고 준법심의 AI Agent 상세 내용. 2026년 12월 최종 버전 기준이며, 숫자는 개발 기록과 평가 결과에서 가져왔습니다.
 import cover from "./assets/cover-finad.webp";
 import result from "./assets/finad.webp";
 import progress from "./assets/fa-progress.webp";
@@ -9,7 +9,7 @@ export const finad = {
   id: "finad",
   main: true,
   short: "광고 문구 검수",
-  title: "금융광고 사전검수",
+  title: "금융광고 준법심의 AI Agent",
   line: "금융광고 문구의 준법 여부를 사전 검수하는 AI Agent",
   kind: "SKALA 프롬프트 엔지니어링 · LangChain · LangSmith 과정",
   why: "금융광고를 게시하기 전에 소비자가 오해할 수 있는 표현을 찾고, 준법 담당자의 검토를 돕기 위해 만들었습니다.",
