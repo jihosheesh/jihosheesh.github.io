@@ -12,8 +12,9 @@ export const golaba = {
   id: "golaba",
   main: true,
   short: "지원사업 신청",
-  title: "GOLABA",
-  line: "국가 지원사업 신청 및 서류 검수 플랫폼",
+  title: "정부 지원사업 신청 플랫폼",
+  sub: "GOLABA",
+  line: "마감일에 신청이 몰려도 접수가 멈추지 않도록 설계한 신청 서비스",
   kind: "SKALA Agile · MSA 과정 팀 프로젝트",
   why: "지원사업 신청이 몰려 접수가 중단되고, 서류 누락을 뒤늦게 알게 되는 문제를 해결하기 위해 기획했습니다.",
   intro: [
@@ -28,7 +29,7 @@ export const golaba = {
   ],
   period: "2026.08.31 – 09.11, 2026.12 심사 화면 개선",
   team: "팀 프로젝트 (4인)",
-  role: "문제 정의, 담당자 인터뷰, 신청 상태 안내 UX 설계, 신청자 및 담당자 화면 개발",
+  role: "서비스 기획(문제 정의, 담당자 인터뷰), 신청 상태 안내 UX 설계, 신청자 및 담당자 Vue 화면 개발, MSA 구조 공동 설계",
   stack: ["Vue 3", "Vue Router", "Pinia", "Spring Boot", "Spring Cloud Gateway", "Eureka", "Kafka", "FastAPI", "MariaDB", "Docker Compose"],
   color: "#F6D3B0",
   cover,
@@ -44,12 +45,12 @@ export const golaba = {
     ["접수와 서류 검수를 분리한 MSA 구조", ["신청 기록을 먼저 저장해 뒤 단계가 실패해도 기록 유지"]],
   ],
   stats: [["6시간", "출발점이 된 사업의 접수 중단까지 걸린 시간"], ["4개 유형", "하나의 절차로 신청하는 지원사업"], ["5개", "역할별로 나눈 백엔드 서비스"], ["4단계", "접수부터 결과 안내까지의 심사 흐름"]],
-  top: ["why", "interview", "separate", "role", "status", "officer", "event", "limit"],
+  top: ["why", "interview", "separate", "role", "status", "officer", "tech", "event", "limit"],
   phases: [
     ["문제 정의", "사례 조사와 담당자 인터뷰"],
     ["서비스 설계", "접수와 심사 분리, 역할 분담"],
     ["화면 구현", "신청자와 담당자 화면"],
-    ["시스템 구조", "MSA 구성과 이벤트 흐름"],
+    ["시스템 구조", "MSA 구성, 기술 선정, 이벤트 흐름"],
     ["결과와 한계", "구현 범위와 아쉬운 점"],
   ],
   parts: [
@@ -174,6 +175,19 @@ export const golaba = {
         ["연결", [["Kafka", "신청과 심사 결과를 이벤트로 전달"], ["MariaDB", "신청 기록과 사업 정보 저장"]]],
       ],
       note: "백엔드는 과정에서 제공한 MSA 실습 코드를 기반으로 구성",
+    },
+    {
+      id: "tech", phase: "시스템 구조", key: true, title: "기술 스택과 선정 이유",
+      point: "신청이 몰리는 상황을 기준으로 **요청 분배와 비동기 처리**에 쓸 기술을 골랐습니다.",
+      table: {
+        wide: true,
+        head: ["기술", "선정 이유"],
+        rows: [
+          ["Spring Cloud Gateway", "접수에 몰린 부하가 조회, 인증, 심사로 번지지 않도록 서비스를 나누고 요청을 분배"],
+          ["Kafka", "접수는 바로 끝내고 서류 검수는 뒤이어 처리하도록 분리"],
+          ["Vue 3", "신청자 화면과 담당자 화면 구현에 사용"],
+        ],
+      },
     },
     {
       id: "event", phase: "시스템 구조", key: true, title: "신청 기록을 먼저 저장하는 처리 흐름",

@@ -78,7 +78,7 @@ export const projects = [
     ],
     period: "2026.09 – 운영 중",
     team: "개인 프로젝트 (1인)",
-    role: "서비스 기획, 앱 리뷰 분석, UI 설계, 배포 및 운영",
+    role: "문제 정의(앱 리뷰 분석), UI/UX 기획, 서비스 제안, 웹과 API 구현, 배포 및 운영",
     stack: ["React", "TypeScript", "Vite", "Node.js", "Express", "PostgreSQL", "Docker"],
     link: "https://briefpick.app",
     cover: coverBriefpick,
@@ -97,7 +97,7 @@ export const projects = [
     // 진행 순서. 아래 parts의 phase가 이 이름을 가리킵니다.
     phases: [
       ["하나증권 공모전 출품", "하나증권V 리뷰를 분석해 불편을 정리하고, 뉴스와 청약 기능을 제안"],
-      ["배포", "출품작을 누구나 접속할 수 있는 웹 서비스로 전환"],
+      ["배포", "출품작을 누구나 접속할 수 있는 웹 서비스로 전환하고 기술 스택 선정"],
       ["운영", "오류 처리와 배포 점검, 다음 개선 계획"],
     ],
     parts: [
@@ -161,9 +161,10 @@ export const projects = [
       },
       {
         id: "apply", phase: "하나증권 공모전 출품", title: "하나증권V 적용안과 단계별 시범 운영 계획",
-        point: "하나증권V 안에 넣을 위치와 3단계 시범 운영 계획을 함께 제안했습니다.",
+        point: "하나증권V 안에 넣을 위치와 관심 신호 활용 방안, 3단계 시범 운영 계획을 제안했습니다.",
         shots: [[bpApplyNews, "국내뉴스에 브리픽 탭", "하나증권V 뉴스 화면에 브리픽 탭을 더한 예시"], [bpApplyBrief, "기사 보기 창에 브리핑", "하나증권V 기사 창에 공시 브리핑을 넣은 예시"], [bpApplyCalendar, "캘린더에 담은 청약", "하나증권V 캘린더에서 담은 청약만 모아 본 예시"]],
         rows: [
+          ["관심 신호", "하트, 저장, 일정 담기를 증권사가 **매수 전 관심을 파악하는 신호**로 쓰도록 제안했습니다."],
           ["근거", "투자 보고서를 덜 읽는 이유 1위는 많은 분량(39.6%)이었고, 짧게 요약하는 KB증권 AI투자브리핑은 누적 조회 2,000만 회를 넘었습니다. 하나원큐는 가입자 중 매달 이용하는 비율이 25.8%입니다."],
           ["1단계", "관심그룹을 쓰는 일부 사용자에게 뉴스와 브리핑을 제공하고, 소식 한 건 확인 시간과 7일 재방문을 확인합니다."],
           ["2단계", "청약 경험이 있는 사용자에게 공모주와 캘린더를 제공하고, 담기 비율과 청약일 재방문을 확인합니다."],
@@ -180,6 +181,20 @@ export const projects = [
           ["구현", "시스템 구성과 기술 스택을 정하고, **화면 흐름과 API 명세를 먼저 정리한 뒤** 구현했습니다."],
           ["배포", "웹과 API를 **Docker 이미지 하나**로 빌드하고, Caddy로 HTTPS를 적용했습니다. **지인 5명과 베타 테스트**를 진행했습니다."],
         ],
+      },
+      {
+        id: "tech", phase: "배포", key: true, title: "기술 스택과 선정 이유",
+        point: "화면, API, 저장, 배포에 사용한 기술과 **각각의 역할**을 정리했습니다.",
+        table: {
+          wide: true,
+          head: ["기술", "선정 이유"],
+          rows: [
+            ["React, TypeScript, Vite", "카드를 넘겨 보는 피드와 캘린더 화면 구현에 사용"],
+            ["Node.js, Express", "API 명세를 기준으로 구현하고, 명세와 다르게 동작하면 테스트에서 드러나도록 구성"],
+            ["PostgreSQL", "증권사마다 달라질 수 있는 리포트 항목은 JSONB로 저장하고, 반복 수집되는 기사는 중복 저장 방지"],
+            ["Docker", "화면과 API를 이미지 하나로 묶어 배포와 이전 버전 복구를 단순화"],
+          ],
+        },
       },
       {
         id: "leaveout", phase: "배포", key: true, title: "공모주 화면에 넣지 않은 기능과 이유",
@@ -231,11 +246,11 @@ export const projects = [
   ...courses,
 ];
 
-// 기술 스택은 SKope에서 쓴 기술을 기준으로 적습니다. 두 번째 값은 src/assets/tech/의 로고 파일 이름입니다.
+// 기술 스택은 온톨로지 기반 에이전트 맵(SKope)에서 쓴 기술을 기준으로 적습니다. 두 번째 값은 src/assets/tech/의 로고 파일 이름입니다.
 export const skills = [
   ["AI", [["Python", "python"], ["FastAPI", "fastapi"], ["LangGraph", "langgraph"], ["LangChain", "langchain"]]],
   ["Backend", [["Java 21", "java"], ["Spring Boot", "springboot"], ["Spring Security", "springsecurity"], ["Spring Data JPA", "spring"], ["RabbitMQ", "rabbitmq"]]],
-  ["Database", [["PostgreSQL", "postgresql"], ["Neo4j", "neo4j"], ["Flyway", "flyway"]]],
+  ["Database", [["PostgreSQL", "postgresql"], ["pgvector", "postgresql"], ["Neo4j", "neo4j"], ["Flyway", "flyway"]]],
   ["Test", [["JUnit 5", "junit"], ["Testcontainers", "testcontainers"]]],
   ["DevOps · Tools", [["Docker", "docker"], ["Kubernetes", "kubernetes"], ["AWS", "aws"], ["GitHub Actions", "githubactions"], ["Prometheus", "prometheus"], ["Grafana", "grafana"], ["Git", "git"], ["Figma", "figma"]]],
   ["Frontend", [["React", "react"], ["TypeScript", "typescript"], ["Vite", "vite"]]],
@@ -247,10 +262,10 @@ export const mainSkills = top.map((name) => skills.flatMap(([, v]) => v).find(([
 
 // 기간, 이름, 설명, 표시. 표시는 [이미지, 대체 글]이고, 사진이면 세 번째에 true, 이미지가 없으면 아이콘 이름을 적습니다.
 export const history = [
-  ["2026.07 – 12", "SKALA 4기", "SK AX 생성형 AI 서비스 개발 과정 수료 (862시간). 미니 프로젝트 3회와 AI Agent Capstone을 거쳐 SKT 현업 과제로 최종 프로젝트 진행", [skLogo, "SK 주식회사 로고"]],
+  ["2026.07 – 12", "SKALA 4기", "SK AX 생성형 AI 서비스 개발 과정 수료 (862시간). 프론트엔드, 백엔드, AI, 인프라를 함께 다루며 기획부터 배포까지 하나의 서비스로 연결하는 역량 습득. SKT 현업 과제로 최종 프로젝트 진행", [skLogo, "SK 주식회사 로고"]],
   ["2025.03 – 05", "Researchers' Method", "스트레스와 문제해결능력의 상관관계 연구. 피험자 30명 모집, 실험 진행 및 SPSS 분석", [researchChart, "실험 조건별 압박감 평균을 비교한 막대그래프", true]],
   ["2024.05 – 08", "Principle Robotics 인턴", "미국 LA 의료 로봇 기업. 누수 원인을 접착력 저하로 파악하고 열융합 방식을 제안해 공정 개선", [roboticsPhoto, "의료 로봇 손 설계 화면", true]],
-  ["2023.09 – 12", "Essential Drive 팀장", "학용품 기부 캠페인 기획 및 운영 (7인). 설문조사로 미참여 원인을 파악해 운영 방식 개선, 목표 50명 대비 80명 참여", [drivePhoto, "캠퍼스에서 학용품 기부 캠페인을 알리는 모습", true]],
+  ["2023.10 – 12", "Essential Drive 팀장", "학용품 기부 캠페인 기획 및 운영 (7인). 설문조사로 미참여 원인을 파악해 운영 방식 개선, 목표 50명 대비 80명 참여", [drivePhoto, "캠퍼스에서 학용품 기부 캠페인을 알리는 모습", true]],
   ["2023.08 – 2025.05", "California State University, Northridge", "심리학 학사. Dean's List 2회", [csunLogo, "학교 문장"]],
   ["2021.08 – 2023.06", "Los Angeles Pierce College", "General Studies 준학사", [pierceLogo, "학교 로고"]],
 ];
@@ -259,5 +274,5 @@ export const certs = ["데이터분석 준전문가 (ADsP), 2026.03", "ERP정보
 
 export const about = [
   "현업의 불편을 찾아, 믿고 쓸 수 있는 AI 서비스를 만드는 AX 엔지니어 신지호입니다.",
-  "SKT 현업 과제로 사내 AI Agent의 관계와 중복을 관리하는 SKope를 개발했고, 하나증권 공모전 출품작으로 기획한 브리픽을 배포해 운영하고 있습니다.",
+  "SKT 현업 과제인 온톨로지 기반 에이전트 맵에서 백엔드를 맡았고, 하나증권 공모전 출품작으로 기획한 브리픽을 배포해 운영하고 있습니다.",
 ];
